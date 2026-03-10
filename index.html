@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story-Gen AI | Sosyal Hikaye Oluşturucu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f0f9ff; font-family: 'Segoe UI', sans-serif; }
+        .card { border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-md mx-auto bg-white card p-6">
+        <header class="text-center mb-6">
+            <h1 class="text-2xl font-bold text-blue-600">Story-Gen AI 🤖</h1>
+            <p class="text-gray-500 text-sm">Anlık Sosyal Hikaye Oluşturucu</p>
+        </header>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Çocuğun Adı</label>
+                <input type="text" id="childName" placeholder="Örn: Ahmet" class="w-full p-3 border rounded-xl mt-1 focus:ring-2 focus:ring-blue-400 outline-none">
+            </div>
+
+            <div class="border-2 border-dashed border-blue-200 rounded-xl p-4 text-center">
+                <label class="cursor-pointer">
+                    <span class="text-blue-500 font-medium">📸 Mekan Fotoğrafı Çek / Seç</span>
+                    <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="previewImage(event)">
+                </label>
+                <img id="preview" class="hidden mt-3 rounded-lg max-h-40 mx-auto">
+            </div>
+
+            <button onclick="generateStory()" id="genBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex justify-center items-center">
+                <span>Hikayeyi Oluştur</span>
+            </button>
+        </div>
+
+        <div id="resultArea" class="hidden mt-8 p-4 bg-yellow-50 rounded-xl border-l-4 border-yellow-400">
+            <h3 class="font-bold text-yellow-800 mb-2 italic text-lg">Hazır mısın? İşte Hikayen:</h3>
+            <p id="storyText" class="text-gray-800 leading-relaxed text-lg"></p>
+            <button onclick="readAloud()" class="mt-4 text-sm text-blue-600 underline">🔊 Sesli Dinle</button>
+        </div>
+    </div>
+
+    <script>
+        // API KEY Buraya Gelecek (Google AI Studio'dan alabilirsin)
+        const API_KEY = "BURAYA_API_KEYINIZI_YAZIN"; 
+
+        function previewImage(event) {
+            const preview = document.getElementById('preview');
+            preview.src = URL.createObjectURL(event.target.files[0]);
+            preview.classList.remove('hidden');
+        }
+
+        async function generateStory() {
+            const name = document.getElementById('childName').value;
+            const btn = document.getElementById('genBtn');
+            const resultArea = document.getElementById('resultArea');
+            const storyText = document.getElementById('storyText');
+
+            if(!name) { alert("Lütfen çocuğun adını girin!"); return; }
+
+            btn.innerText = "Yapay Zeka Hazırlıyor...";
+            btn.disabled = true;
+
+            // GERÇEK SENARYODA: Burada Image verisi Gemini Multimodal API'ye gönderilir.
+            // Şimdilik sistemin nasıl çalıştığını anlaman için bir demo simülasyonu yapıyoruz:
+            
+            setTimeout(() => {
+                const demoStory = `Bugün yeni bir yere geldik, ${name}. Burası çok güvenli bir yer. Etrafa bakabilirsin, herkes sana gülümsüyor. Birazdan işimiz bitecek ve sonra seninle en sevdiğin oyunu oynayacağız. Sen çok cesur bir çocuksun!`;
+                
+                storyText.innerText = demoStory;
+                resultArea.classList.remove('hidden');
+                btn.innerText = "Hikayeyi Oluştur";
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        function readAloud() {
+            const text = document.getElementById('storyText').innerText;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tr-TR';
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
