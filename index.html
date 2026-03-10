@@ -3,87 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Story-Gen AI | Sosyal Hikaye Oluşturucu</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Sosyal Tanışma Provası</title>
     <style>
-        body { background-color: #f0f9ff; font-family: 'Segoe UI', sans-serif; }
-        .card { border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        :root { --primary: #6366f1; --bg: #f8fafc; --success: #22c55e; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; width: 90%; max-width: 550px; padding: 35px; border-radius: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); text-align: center; border: 4px solid #f1f5f9; }
+        .steps-container { display: flex; gap: 8px; justify-content: center; margin-bottom: 25px; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; background: #e2e8f0; transition: 0.4s; }
+        .dot.active { background: var(--primary); transform: scale(1.3); }
+        .avatar { font-size: 110px; margin: 15px; transition: 0.3s; display: inline-block; }
+        .bubble { background: #f0f7ff; padding: 25px; border-radius: 25px; font-size: 24px; font-weight: bold; margin-bottom: 30px; color: #1e40af; border: 2px solid #dbeafe; }
+        .options-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .opt-btn { background: white; border: 3px solid #f1f5f9; padding: 18px; border-radius: 20px; font-size: 19px; cursor: pointer; transition: 0.2s; font-weight: 500; color: #475569; text-align: left; padding-left: 25px; }
+        .opt-btn:hover { border-color: var(--primary); background: #f5f3ff; color: var(--primary); }
+        .jump { animation: jump-ani 0.5s; }
+        @keyframes jump-ani { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        #feedback { margin-top: 20px; font-weight: bold; font-size: 18px; height: 25px; color: var(--success); }
     </style>
 </head>
-<body class="p-4 md:p-10">
-
-    <div class="max-w-md mx-auto bg-white card p-6">
-        <header class="text-center mb-6">
-            <h1 class="text-2xl font-bold text-blue-600">Story-Gen AI 🤖</h1>
-            <p class="text-gray-500 text-sm">Anlık Sosyal Hikaye Oluşturucu</p>
-        </header>
-
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Çocuğun Adı</label>
-                <input type="text" id="childName" placeholder="Örn: Ahmet" class="w-full p-3 border rounded-xl mt-1 focus:ring-2 focus:ring-blue-400 outline-none">
-            </div>
-
-            <div class="border-2 border-dashed border-blue-200 rounded-xl p-4 text-center">
-                <label class="cursor-pointer">
-                    <span class="text-blue-500 font-medium">📸 Mekan Fotoğrafı Çek / Seç</span>
-                    <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="previewImage(event)">
-                </label>
-                <img id="preview" class="hidden mt-3 rounded-lg max-h-40 mx-auto">
-            </div>
-
-            <button onclick="generateStory()" id="genBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex justify-center items-center">
-                <span>Hikayeyi Oluştur</span>
-            </button>
-        </div>
-
-        <div id="resultArea" class="hidden mt-8 p-4 bg-yellow-50 rounded-xl border-l-4 border-yellow-400">
-            <h3 class="font-bold text-yellow-800 mb-2 italic text-lg">Hazır mısın? İşte Hikayen:</h3>
-            <p id="storyText" class="text-gray-800 leading-relaxed text-lg"></p>
-            <button onclick="readAloud()" class="mt-4 text-sm text-blue-600 underline">🔊 Sesli Dinle</button>
-        </div>
-    </div>
-
-    <script>
-        // API KEY Buraya Gelecek (Google AI Studio'dan alabilirsin)
-        const API_KEY = "BURAYA_API_KEYINIZI_YAZIN"; 
-
-        function previewImage(event) {
-            const preview = document.getElementById('preview');
-            preview.src = URL.createObjectURL(event.target.files[0]);
-            preview.classList.remove('hidden');
-        }
-
-        async function generateStory() {
-            const name = document.getElementById('childName').value;
-            const btn = document.getElementById('genBtn');
-            const resultArea = document.getElementById('resultArea');
-            const storyText = document.getElementById('storyText');
-
-            if(!name) { alert("Lütfen çocuğun adını girin!"); return; }
-
-            btn.innerText = "Yapay Zeka Hazırlıyor...";
-            btn.disabled = true;
-
-            // GERÇEK SENARYODA: Burada Image verisi Gemini Multimodal API'ye gönderilir.
-            // Şimdilik sistemin nasıl çalıştığını anlaman için bir demo simülasyonu yapıyoruz:
-            
-            setTimeout(() => {
-                const demoStory = `Bugün yeni bir yere geldik, ${name}. Burası çok güvenli bir yer. Etrafa bakabilirsin, herkes sana gülümsüyor. Birazdan işimiz bitecek ve sonra seninle en sevdiğin oyunu oynayacağız. Sen çok cesur bir çocuksun!`;
-                
-                storyText.innerText = demoStory;
-                resultArea.classList.remove('hidden');
-                btn.innerText = "Hikayeyi Oluştur";
-                btn.disabled = false;
-            }, 2000);
-        }
-
-        function readAloud() {
-            const text = document.getElementById('storyText').innerText;
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'tr-TR';
-            window.speechSynthesis.speak(utterance);
-        }
-    </script>
+<body>
+<div class="card" id="play-screen">
+    <div class="steps-container" id="dots-box"></div>
+    <div class="avatar" id="char">👦</div>
+    <div class="bubble" id="msg-box">Yükleniyor...</div>
+    <div class="options-list" id="btn-group"></div>
+    <div id="feedback"></div>
+</div>
+<div class="card" id="end-screen" style="display:none;">
+    <div style="font-size: 120px;">🏆</div>
+    <h1>Harikasın!</h1>
+    <p>Bugün bir arkadaşınla nasıl tanışacağını öğrendin.</p>
+    <button onclick="location.reload()" style="padding: 18px 40px; border-radius: 50px; border: none; background: #6366f1; color: white; cursor: pointer; font-weight: bold;">Tekrar Oyna</button>
+</div>
+<script>
+    const sim = [
+        { q: "Merhaba!", opts: [{t:"Merhaba",ok:true},{t:"Selam",ok:true},{t:"(Sus)",ok:false,h:"Selam vermelisin."}] },
+        { q: "Benim adım Ali. Senin adın ne?", opts: [{t:"Benim adım Ayşe",ok:true},{t:"Bilmiyorum",ok:false,h:"Adını söylemelisin."},{t:"Söylemem",ok:false,h:"Lütfen ismini paylaş."}] },
+        { q: "Tanıştığımıza memnun oldum.", opts: [{t:"Ben de memnun oldum",ok:true},{t:"Tamam",ok:false,h:"Nazik olalım."},{t:"Git",ok:false,h:"Arkadaşça konuşalım."}] },
+        { q: "Kaç yaşındasın?", opts: [{t:"7 yaşındayım",ok:true},{t:"Söylemem",ok:false,h:"Yeni arkadaşına söyleyebilirsin."},{t:"Bilmiyorum",ok:false,h:"Yaşını hatırla."}] },
+        { q: "Ben oyun oynamayı seviyorum.", opts: [{t:"Ben de seviyorum",ok:true},{t:"Hayır",ok:false,h:"Oyunlar eğlencelidir."},{t:"Git",ok:false,h:"Devam edelim."}] },
+        { q: "Seninle tanıştığıma sevindim.", opts: [{t:"Ben de sevindim",ok:true},{t:"Güle güle",ok:true},{t:"(Sus)",ok:false,h:"El sallayabilirsin."}] }
+    ];
+    let idx = 0;
+    function start() {
+        const box = document.getElementById('dots-box');
+        sim.forEach(() => { const d = document.createElement('div'); d.className='dot'; box.appendChild(d); });
+        render();
+    }
+    function render() {
+        const s = sim[idx]; document.getElementById('msg-box').innerText = s.q;
+        const g = document.getElementById('btn-group'); g.innerHTML = '';
+        s.opts.forEach(o => {
+            const b = document.createElement('button'); b.className = 'opt-btn'; b.innerText = o.t;
+            b.onclick = () => {
+                if(o.ok) {
+                    document.getElementById('feedback').innerText = "Aferin!";
+                    document.getElementById('char').classList.add('jump');
+                    setTimeout(() => {
+                        document.getElementById('char').classList.remove('jump');
+                        idx++; if(idx < sim.length) render(); else finish();
+                    }, 1500);
+                } else { document.getElementById('feedback').innerText = o.h; }
+            };
+            g.appendChild(b);
+        });
+        document.querySelectorAll('.dot').forEach((d, i) => d.className = i <= idx ? 'dot active' : 'dot');
+    }
+    function finish() { document.getElementById('play-screen').style.display='none'; document.getElementById('end-screen').style.display='block'; }
+    start();
+</script>
 </body>
 </html>
